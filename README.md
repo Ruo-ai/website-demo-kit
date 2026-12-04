@@ -1,10 +1,10 @@
 # Website Demo Kit · 网站演示工具包
 
-把你的网站做成**观众可以自己点的网页演示**，或一支**跟着真实操作走的有声视频**。这套工具把我们制作项目汇报时用到的三种能力整理为可复用的 Codex 技能：讲界面、录操作、配声音。可以只选一种，也可以用同一个项目做出三种成品。
+把你的网站做成**观众可以自己点的网页演示**，或一支**跟着真实操作走的有声视频**。这套工具把项目汇报中的三项工作整理为可复用的 Codex 技能：讲清界面、录制操作、编排旁白。你可以单独用其中一项，也可以从录屏一路做到音画同步。
 
 ![实际成片节选：镜头推近两组情绪对比图，鼠标悬停显示占比，箭头指向正在讲解的数据](assets/demo-preview.gif)
 
-*定稿视频中的 8 秒实录。观众先看到两组完整的图表，再看到鼠标选中的占比，最后回到全图。* [试听或下载网页演示的开场女声（WAV，约 9 秒）](assets/opening-voice.wav)
+*定稿视频中的 8 秒实录。观众先看到两组完整的图表，再看到鼠标选中的占比，最后回到全图。* [试听：开场讲解 · 中文合成旁白（WAV，约 9 秒）](assets/opening-voice.wav)
 
 ## 你想交付什么？
 
@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | 现场答辩，让听众能跟着你讲，也能自己浏览 | [交互式网页 PPT](skills/project-web-tour/SKILL.md) | 用打字动画构建首页，按网站导航一页页介绍。点内容进下一步，点右下角翻页，点小喇叭只听当前板块。 |
 | 给产品、课程或开源项目录一支可以直接播放的视频 | [真实网页演示视频](skills/project-demo-video/SKILL.md) | 从真正的网页入口开始操作。鼠标移动、局部放大、箭头、字幕和旁白共同指向正在讲的细节。 |
-| 给已有演示配中文旁白，或在界面更新后重配一段 | [中文讲解配音](skills/project-demo-voice/SKILL.md) | 沿用晓晓 Dragon HD Flash Latest。按实际音长安排画面停留，同文同音色复用缓存，网页和视频分别对齐时间轴。 |
+| 给已有演示配中文旁白，或在界面更新后重配一段 | [旁白编排与音画同步](skills/project-demo-voice/SKILL.md) | 根据项目讲稿生成朗读音频，按句对齐镜头和字幕。只改一句讲解时可以复用其余句子的音频。 |
 
 ## 第一次使用：先做一页能点的演示
 
@@ -44,7 +44,7 @@
 
 ```text
 请读取 website-demo-kit/skills/project-demo-voice/SKILL.md，更新网页演示中「[板块名]」的中文讲解。
-沿用晓晓 Dragon HD Flash Latest。按真实操作改写这一段，复用已有配音缓存，
+沿用这份演示已选的音色。按真实操作改写这一段，复用已有配音缓存，
 按新音频时长更新镜头和时间表。验证板块小喇叭能准确起停，整页自动播放也能继续。
 ```
 
@@ -57,7 +57,7 @@ python -m pip install requests
 python examples/voice-tour/generate.py
 ```
 
-FFmpeg 未加入 PATH 时，可在第二条命令末尾加 `--ffmpeg "可执行文件路径"`。生成器会将缺少缓存的讲稿发送给第三方服务 `tts.smallyoung.cn` 合成声音；首次运行需要联网并且服务可用。只把你愿意交给该服务朗读的内容写进讲稿。
+FFmpeg 未加入 PATH 时，可在第二条命令末尾加 `--ffmpeg "可执行文件路径"`。首次为某句话生成旁白时，示例会把这句话发送到 `tts.smallyoung.cn` 合成音频。命中本地缓存时直接复用音频。请使用适合提交给该接口的讲稿，公开分发音频前请核对相应授权。
 
 - 播放成品：`examples/voice-tour/public/media/project-tour/narration/overview.mp3`。
 - 查看每段毫秒时长：`examples/voice-tour/src/project-tour-voice-lengths.js`。
@@ -73,4 +73,4 @@ FFmpeg 未加入 PATH 时，可在第二条命令末尾加 `--ffmpeg "可执行�
 
 - [`skills/`](skills/) 包含三份技能及配套资料。网页演示和视频技能指导 Codex 在**你的项目**中编排、实现或录制，业务数据和演示账号由你提供。
 - [`examples/voice-tour/`](examples/voice-tour/) 包含一页演示所需的最小讲稿和排程，直接复用[原版 Python 配音生成器](skills/project-demo-voice/assets/build_tour_voice.py)。
-- [`assets/`](assets/) 包含 README 展示的实录动图与开场人声，下载后即可查看。原案例制作记录中的 `.tools/tour-film/` 路径指向原项目的录屏和剪辑工作区；给自己的网站制作视频时，从自己的浏览器操作、录屏和分镜开始。
+- [`assets/`](assets/) 包含实录动图和根据开场讲稿合成的中文旁白。原案例制作记录中的 `.tools/tour-film/` 路径指向原项目的录屏和剪辑工作区；给自己的网站制作视频时，从自己的浏览器操作、录屏和分镜开始。

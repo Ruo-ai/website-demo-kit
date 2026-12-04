@@ -1,9 +1,9 @@
 ---
 name: project-demo-voice
-description: 为网页 PPT 的总览、局部讲解和小喇叭，以及真实网站演示视频制作中文旁白。用于编写讲稿、复用晓晓 Dragon HD Flash 音色、按实测语音对齐镜头与字幕，或在案例数据更新后重配受影响的讲解。
+description: 为网页 PPT 和真实网站演示视频编排中文旁白。用于编写讲稿、生成分段音频、按实测音长对齐镜头与字幕，以及在案例数据更新后重配受影响的讲解。
 ---
 
-# 项目演示中文配音
+# 旁白编排与音画同步
 
 先确认交付的是网页演示页面音轨、实录视频旁白，还是两者。它们共用音色，讲稿和时间线各自维护。下面的路径和命令相对原项目 `Public-Opinion-Analysis` 根目录。移植时先找目标项目里的页面清单、可点击控件和录屏分镜，再对应替换。
 
@@ -18,7 +18,7 @@ description: 为网页 PPT 的总览、局部讲解和小喇叭，以及真实�
 
 | 项目 | 原版取值 |
 | --- | --- |
-| 音色 | 晓晓 Dragon HD Flash Latest，`zh-CN-Xiaoxiao:DragonHDFlashLatestNeural` |
+| 原案例请求的音色 ID | `zh-CN-Xiaoxiao:DragonHDFlashLatestNeural` |
 | 合成入口 | `GET https://tts.smallyoung.cn/v1/audio/speech`，由原脚本传入 `text`、`voice`、`format` |
 | 原始格式 | `riff-24khz-16bit-mono-pcm`，24 kHz、16 位、单声道 WAV |
 | 朗读设置 | 保留该音色的默认演绎，原请求未指定风格或语速 |
